@@ -80,7 +80,7 @@ if(TQQQGoalRatio>=1){
   TQQQGoalRatio<-1
 }else if(TQQQGoalRatio<=-1){
   TQQQGoalRatio<-0
-}else if(TQQQGoalRatio<=0){
+}else if(currentDisparity<0){
   TQQQGoalRatio<-min(0.5,curTQQQRatio)
 }else TQQQGoalRatio<-max(0.5,curTQQQRatio)
 #sendMessage
@@ -96,7 +96,7 @@ message<-paste0("SPY Disparity: ", round(currentPrice[,100*SPY.Adjusted/SPY.Adju
 message<-paste0(message,"\nQQQ Disparity: ", round(currentPrice[,100*QQQ.Adjusted/QQQ.Adjusted.MA.200-100],2))
 message<-paste0(message,"\nTQQQ Disparity: ", round(currentPrice[,100*TQQQ.Adjusted/TQQQ.Adjusted.MA.200-100],2))
 sendMessage(message)
-message<-paste0("Today TQQQ Ratio: ",TQQQGoalRatio)
+message<-sprintf("Today TQQQ Ratio: %.0f%%",TQQQGoalRatio*100)
 sendMessage(message)
 
 goalBalanceSum<-totalBalanceSum*TQQQGoalRatio
