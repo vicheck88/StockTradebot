@@ -1,0 +1,6 @@
+{
+  "stock_price_token": "REPLACE_WITH_DATA_GO_KR_KEY",
+  "dart": {
+    "api_key": "REPLACE_WITH_OPENDART_KEY"
+  }
+}
